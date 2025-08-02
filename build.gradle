@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.springframework.boot' version '3.5.3'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'org.example.DemoJettyApplication'
+}
+
+tasks.named('wrapper') {
+    distributionType = Wrapper.DistributionType.ALL
+    gradleVersion = '8.13'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // *** spring ***
+//    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation('org.springframework.boot:spring-boot-starter-web') {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-tomcat'
+    }
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-jetty'
+
+    // http2
+    implementation 'org.eclipse.jetty.http2:http2-server:11.0.17'
+    implementation 'org.eclipse.jetty:jetty-alpn-server:11.0.17'
+    implementation 'org.eclipse.jetty:jetty-alpn-conscrypt-server:11.0.17'
+//    implementation 'org.eclipse.jetty.http3:http3-server:11.0.25'
+
+    // *** slf4j ***
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+
+    // *** lombok ***
+    implementation 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+
+    //
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}
